@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF Panel Pro</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        :root {
+            --primary: #ff004c; /* Cor estilo FF */
+            --bg: #0f0f0f;
+            --card: #1a1a1a;
+        }
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .panel {
+            width: 320px;
+            background: var(--card);
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(255, 0, 76, 0.3);
+            position: relative;
+        }
+        h2 { text-align: center; color: var(--primary); margin-top: 0; }
+        .control-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-size: 14px; }
+        
+        /* Estilo do Slider (Esticar) */
+        input[type=range] {
+            width: 100%;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .btn:active { transform: scale(0.95); }
+
+        .status {
+            font-size: 12px;
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<div class="panel">
+    <h2>FF STRETCH PRO</h2>
+    
+    <div class="control-group">
+        <label>Resolução Vertical (Esticar)</label>
+        <input type="range" min="480" max="1080" value="1080" id="res">
+        <div style="display:flex; justify-content: space-between; font-size: 10px;">
+            <span>480p</span>
+            <span id="resVal">1080p</span>
+        </div>
+    </div>
+
+    <div class="control-group">
+        <label>Sensibilidade XY</label>
+        <input type="range" min="1" max="100" value="50">
+    </div>
+
+    <button class="btn" onclick="ativar()">Aplicar Mudanças</button>
+    
+    <p class="status">Status: <span style="color: #00ff00;">Pronto para injetar</span></p>
+</div>
+
+<script>
+    // Atualiza o valor do texto na tela
+    const resInput = document.getElementById('res');
+    const resVal = document.getElementById('resVal');
+    resInput.oninput = function() {
+        resVal.innerHTML = this.value + 'p';
+    }
+
+    function ativar() {
+        alert("Configurações aplicadas! Abra o jogo em modo tela dividida.");
+    }
+
+    // Registrar Service Worker
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+    }
+</script>
+
+</body>
+</html>
